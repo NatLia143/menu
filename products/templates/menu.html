@@ -1,0 +1,37 @@
+{%load static%}
+{% load widget_tweaks %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu</title>
+    <link rel="stylesheet" href="{% static 'css/menu.css' %}">
+</head>
+<body>
+    
+<div class="container">
+    <h2 class="title">Menu</h2>
+
+    <a href="{% url 'create_product' %}" class="btn-add">+ Add New Product</a>
+
+    <div class="card-grid">
+        {% for product in products %}
+            <div class="card">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.product_name }}">
+                {% endif %}
+                <div class="card-body">
+                    <h3>{{ product.product_name }}</h3>
+                    <p class="price">${{ product.price }}</p>
+                    <p class="type">Type: {{ product.get_type_display }}</p>
+                </div>
+            </div>
+        {% empty %}
+            <p>No products available</p>
+        {% endfor %}
+    </div>
+</div>
+
+</body>
+</html>

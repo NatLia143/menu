@@ -1,0 +1,28 @@
+
+{%load static%}
+{% load widget_tweaks %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product form</title>
+    <link rel="stylesheet" href= "{% static 'css/menu.css' %}">
+</head>
+<body>
+<div class="container">
+<form method="post" enctype="multipart/form-data" class="form">
+    {% csrf_token %}
+    <p class="heading">Create Product</p>
+
+    {{ form.product_name }}
+    {{ form.price }}
+    {{ form.type }}
+    {{ form.image }}
+
+    <button type="submit" class="btn">Save</button>
+    <a href="{% url 'menu' %}" class="btn">View Products</a>
+</form>
+</div>
+</body>
+</html>
